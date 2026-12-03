@@ -58,15 +58,15 @@ def cran_version(name: str) -> str | None:
     return match.group(1).strip() if match else None
 
 
-def luarocks_version(name: str) -> str | None:
+def luarocks_has_version(name: str, version: str) -> bool:
     try:
-        html = fetch_text(f"https://luarocks.org/modules/d-SEAMS/{name}")
+        rockspec = fetch_text(f"https://luarocks.org/{name}-{version}.rockspec")
     except HTTPError as exc:
         if exc.code == 404:
-            return None
+            return False
         raise
-    match = re.search(r"Version\s*:\s*([0-9.]+)", html)
-    return match.group(1) if match else None
+    fields = dict(re.findall(r"""^(package|version)\s*=\s*['"]([^'"]+)['"]""", rockspec, re.M))
+    return fields == {"package": name, "version": version}
 
 
 def github_release_tag(repo: str, tag: str) -> bool:
@@ -116,11 +116,8 @@ def check_entry(entry: dict) -> list[str]:
             elif got != want:
                 failures.append(f"{entry['id']}: CRAN has {got}, want {want}")
         elif kind == "luarocks":
-            got = luarocks_version(reg["name"])
-            if got is None:
-                failures.append(f"{entry['id']}: LuaRocks has no {reg['name']}")
-            elif got != want:
-                failures.append(f"{entry['id']}: LuaRocks has {got}, want {want}")
+            if not luarocks_has_version(reg["name"], want):
+                failures.append(f"{entry['id']}: LuaRocks missing {reg['name']} {want}")
         elif kind == "github_tag":
             if not github_release_tag(reg["name"], want):
                 failures.append(f"{entry['id']}: no GitHub release {reg['name']} {want}")

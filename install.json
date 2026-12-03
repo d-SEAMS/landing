@@ -57,16 +57,16 @@
     {
       "id": "lua",
       "label": "Lua",
-      "page_command": "meson setup bbdir --wrap-mode=nofallback",
-      "command": "meson setup bbdir --wrap-mode=nofallback && meson compile -C bbdir",
+      "page_command": "luarocks install dseams",
+      "command": "luarocks install dseams",
       "version": "2.16.1",
       "book": "https://lua.dseams.info/",
       "registry": {
         "kind": "luarocks",
         "name": "dseams",
-        "version": "2.14.0"
+        "version": "2.16.1-1"
       },
-      "live": false
+      "live": true
     },
     {
       "id": "fortran",
