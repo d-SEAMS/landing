@@ -4,13 +4,13 @@
       "id": "python",
       "label": "Python",
       "page_command": "pip install pydseamslib",
-      "command": "pip install pydseamslib==2.14.0",
-      "version": "2.14.0",
+      "command": "pip install pydseamslib==2.16.1",
+      "version": "2.16.1",
       "book": "https://python.dseams.info/",
       "registry": {
         "kind": "pypi",
         "name": "pydseamslib",
-        "version": "2.14.0"
+        "version": "2.16.1"
       },
       "live": true
     },
@@ -19,12 +19,12 @@
       "label": "Rust",
       "page_command": "cargo add dseams --features bundled",
       "command": "cargo add dseams --features bundled",
-      "version": "2.14.1",
+      "version": "2.16.1",
       "book": "https://rust.dseams.info/",
       "registry": {
         "kind": "crates",
         "name": "dseams",
-        "version": "2.14.1"
+        "version": "2.16.1"
       },
       "live": true
     },
@@ -45,7 +45,7 @@
       "label": "R",
       "page_command": "remotes::install_github(\"d-SEAMS/dseams-r\")",
       "command": "install.packages(\"remotes\", repos = \"https://cloud.r-project.org\"); remotes::install_github(\"d-SEAMS/dseams-r\")",
-      "version": "2.14.0",
+      "version": "2.16.1",
       "book": "https://r.dseams.info/",
       "registry": {
         "kind": "cran",
@@ -59,7 +59,7 @@
       "label": "Lua",
       "page_command": "meson setup bbdir --wrap-mode=nofallback",
       "command": "meson setup bbdir --wrap-mode=nofallback && meson compile -C bbdir",
-      "version": "2.14.0",
+      "version": "2.16.1",
       "book": "https://lua.dseams.info/",
       "registry": {
         "kind": "luarocks",
@@ -73,12 +73,12 @@
       "label": "Fortran",
       "page_command": "git = \"https://github.com/d-SEAMS/dseams-fortran\"",
       "command": "dseams = { git = \"https://github.com/d-SEAMS/dseams-fortran\" }",
-      "version": "2.14.0",
+      "version": "2.16.1",
       "book": "https://fortran.dseams.info/",
       "registry": {
         "kind": "github_tag",
         "name": "dseams-fortran",
-        "version": "v2.14.0"
+        "version": "v2.16.1"
       },
       "live": false
     },
@@ -101,12 +101,12 @@
       "label": "CLI / C++",
       "page_command": "pixi run build",
       "command": "pixi run build",
-      "version": "2.14.1",
+      "version": "2.16.1",
       "book": "https://docs.dseams.info/",
       "registry": {
         "kind": "github_tag",
         "name": "seams-core",
-        "version": "v2.14.1"
+        "version": "v2.16.1"
       },
       "live": true
     },
