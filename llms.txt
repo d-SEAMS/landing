@@ -1,0 +1,30 @@
+# d-SEAMS
+
+> Deferred Structural Elucidation Analysis for Molecular Simulations: one C++20 engine with a stable C ABI (`libseams`) and native bindings in Python, Rust, Julia, R, Lua/Fennel, Fortran, and PLUMED for classifying cubic, hexagonal, interfacial, and clathrate ice phases, isolating hexagonal and double-diamond cages, enumerating Franzblau primitive rings, measuring hydrogen-bond lifetimes, and constructing periodic Voronoi tessellations.
+
+All language bindings share the same `seams-core` engine (v2.16.3), giving identical numerical counts across CLI, C, C++, Python, Rust, Julia, R, Lua/Fennel, and Fortran.
+
+## Core engine and CLI
+
+- [Engine & CLI documentation](https://docs.dseams.info/): Complete manual, algorithms, C/C++ API reference, CLI guide, and cross-language tutorials ([llms.txt](https://docs.dseams.info/llms.txt), [llms-full.txt](https://docs.dseams.info/llms-full.txt)).
+- [seams-core repository](https://github.com/d-SEAMS/seams-core): C++20 core engine, `seams.h` C ABI, `seams.hpp` header-only C++ wrapper, and `seams` CLI.
+
+## Language bindings
+
+- [Python — PydSEAMSlib](https://python.dseams.info/): `pip install pydseamslib` ([llms.txt](https://python.dseams.info/llms.txt), [llms-full.txt](https://python.dseams.info/llms-full.txt), [repo](https://github.com/d-SEAMS/PydSEAMSlib)).
+- [Rust — dseams-rs](https://rust.dseams.info/): `cargo add dseams --features bundled` ([llms.txt](https://rust.dseams.info/llms.txt), [llms-full.txt](https://rust.dseams.info/llms-full.txt), [repo](https://github.com/d-SEAMS/dseams-rs)).
+- [Julia — Dseams.jl](https://julia.dseams.info/): `Pkg.add(url="https://github.com/d-SEAMS/Dseams.jl")` ([llms.txt](https://julia.dseams.info/llms.txt), [llms-full.txt](https://julia.dseams.info/llms-full.txt), [repo](https://github.com/d-SEAMS/Dseams.jl)).
+- [R — dseams-r](https://r.dseams.info/): `remotes::install_github("d-SEAMS/dseams-r")` ([llms.txt](https://r.dseams.info/llms.txt), [llms-full.txt](https://r.dseams.info/llms-full.txt), [repo](https://github.com/d-SEAMS/dseams-r)).
+- [Lua & Fennel — yodaStruct](https://lua.dseams.info/): `luarocks install dseams` ([llms.txt](https://lua.dseams.info/llms.txt), [llms-full.txt](https://lua.dseams.info/llms-full.txt), [repo](https://github.com/d-SEAMS/yodaStruct)).
+- [Fortran — dseams-fortran](https://fortran.dseams.info/): fpm dependency (`d-SEAMS/dseams-fortran`) ([llms.txt](https://fortran.dseams.info/llms.txt), [llms-full.txt](https://fortran.dseams.info/llms-full.txt), [repo](https://github.com/d-SEAMS/dseams-fortran)).
+- [PLUMED plugin — dseams-plumed](https://plumed.dseams.info/): Collective variables for enhanced sampling (`plumID:26.018`, [repo](https://github.com/d-SEAMS/dseams-plumed)).
+
+## Standalone libraries
+
+- [linkcell](https://linkcell.dseams.info/): Periodic linked-cell k-nearest neighbours and cutoff pair lists for orthogonal and triclinic cells (`pip install linkcell numpy`, `cargo add linkcell`, [repo](https://github.com/d-SEAMS/linkcell)).
+
+## Community and citation
+
+- [d-SEAMS Wiki](https://wiki.dseams.info/): Guides, benchmark notes, and dataset links.
+- [Full project overview](https://dseams.info/llms-full.txt): Single-file summary of all d-SEAMS sites, installation commands, supported trajectory formats, and citation records.
+- [Reference paper (JCIM 2020)](https://doi.org/10.1021/acs.jcim.0c00031): Goswami, Goswami, and Singh, *J. Chem. Inf. Model.* 60(4), 2169–2177 (2020).

@@ -1,0 +1,45 @@
+# d-SEAMS — Complete Ecosystem Reference
+
+> Deferred Structural Elucidation Analysis for Molecular Simulations (d-SEAMS) is a free, open-source C++20 engine with a stable C ABI (`libseams`) and native bindings in Python, Rust, Julia, R, Lua/Fennel, Fortran, and PLUMED for analyzing ice, clathrate hydrates, confined water, brine rejection, and hydrogen-bond networks in molecular dynamics trajectories.
+
+- Home: https://dseams.info/
+- Engine release: 2.16.3
+- License: MIT
+- Primary paper: R. Goswami, A. Goswami, and J. K. Singh, "d-SEAMS: Deferred Structural Elucidation Analysis for Molecular Simulations", *J. Chem. Inf. Model.* 2020, 60 (4), 2169–2177. DOI: https://doi.org/10.1021/acs.jcim.0c00031
+
+## Capabilities
+
+- **Local phase classification**: CHILL and CHILL+ (both published four-neighbour and OVITO all-neighbour rules) distinguishing cubic ice (Ic), hexagonal ice (Ih), liquid water, interfacial ice, clathrate, and interfacial clathrate.
+- **Topological rings & cages**: Franzblau shortest-path primitive rings (bulk, quasi-2D monolayers, and 1D nanotubes/prisms), hexagonal (HC) and double-diamond (DDC) ice cages, ring-census signature cages (`512`, `51262`, `51264`, `435663`, `51268`, sodalite, alpha), guest occupancy, and incremental cross-frame ring/cage tracking.
+- **Bond-orientational & radial structure**: Steinhardt order parameters (`q_l`, Lechner-Dellago `q_lbar`, `q4`/`q6`), partial radial distribution functions (`g(r)`), running coordination numbers, axial density profiles, and certified periodic Voronoi tessellations with lattice image shifts.
+- **Hydrogen-bond dynamics & interfaces**: Directed donor-hydrogen-acceptor detection across arbitrary heavy-atom species, streaming multi-origin intermittent `C_HB(t)` and continuous `S_HB(t)` correlation curves with integrated and single-exponential lifetime fits, jump reorientation `tau_90`, trajectory unwrapping, ice/brine rejection fronts, and ion-shell environments.
+- **Trajectory formats**: Native LAMMPS dumps (`.lammpstrj`) and XYZ always built in; EON `.con`/`.convel` via `readcon-core`; PDB, GRO, DCD, XTC, TRR, TNG, CIF/mmCIF, MOL2, NetCDF, and more via `chemfiles`.
+
+## Installation and Documentation Portals
+
+| Surface | Install | Documentation | LLMs Index | Full Bundle |
+|---|---|---|---|---|
+| Engine & CLI (`seams-core`) | `pixi run build` | https://docs.dseams.info/ | https://docs.dseams.info/llms.txt | https://docs.dseams.info/llms-full.txt |
+| Python (`pydseamslib`) | `pip install pydseamslib` | https://python.dseams.info/ | https://python.dseams.info/llms.txt | https://python.dseams.info/llms-full.txt |
+| Rust (`dseams`) | `cargo add dseams --features bundled` | https://rust.dseams.info/ | https://rust.dseams.info/llms.txt | https://rust.dseams.info/llms-full.txt |
+| Julia (`Dseams.jl`) | `Pkg.add(url="https://github.com/d-SEAMS/Dseams.jl")` | https://julia.dseams.info/ | https://julia.dseams.info/llms.txt | https://julia.dseams.info/llms-full.txt |
+| R (`dseams`) | `remotes::install_github("d-SEAMS/dseams-r")` | https://r.dseams.info/ | https://r.dseams.info/llms.txt | https://r.dseams.info/llms-full.txt |
+| Lua / Fennel (`yodaStruct`) | `luarocks install dseams` | https://lua.dseams.info/ | https://lua.dseams.info/llms.txt | https://lua.dseams.info/llms-full.txt |
+| Fortran (`dseams-fortran`) | fpm Git dependency `d-SEAMS/dseams-fortran` | https://fortran.dseams.info/ | https://fortran.dseams.info/llms.txt | https://fortran.dseams.info/llms-full.txt |
+| PLUMED (`dseams-plumed`) | `pixi run build` | https://plumed.dseams.info/ | — | — |
+| `linkcell` (standalone library) | `pip install linkcell numpy` / `cargo add linkcell` | https://linkcell.dseams.info/ | — | — |
+
+## Citation (BibTeX)
+
+```bibtex
+@article{goswami2020dseams,
+  author  = {Goswami, Rohit and Goswami, Amrita and Singh, Jayant K.},
+  title   = {d-SEAMS: Deferred Structural Elucidation Analysis for Molecular Simulations},
+  journal = {Journal of Chemical Information and Modeling},
+  year    = {2020},
+  volume  = {60},
+  number  = {4},
+  pages   = {2169--2177},
+  doi     = {10.1021/acs.jcim.0c00031}
+}
+```

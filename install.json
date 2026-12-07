@@ -4,13 +4,13 @@
       "id": "python",
       "label": "Python",
       "page_command": "pip install pydseamslib",
-      "command": "pip install pydseamslib==2.16.1",
-      "version": "2.16.1",
+      "command": "pip install pydseamslib==2.16.3",
+      "version": "2.16.3",
       "book": "https://python.dseams.info/",
       "registry": {
         "kind": "pypi",
         "name": "pydseamslib",
-        "version": "2.16.1"
+        "version": "2.16.3"
       },
       "live": true
     },
@@ -19,24 +19,24 @@
       "label": "Rust",
       "page_command": "cargo add dseams --features bundled",
       "command": "cargo add dseams --features bundled",
-      "version": "2.16.1",
+      "version": "2.16.3",
       "book": "https://rust.dseams.info/",
       "registry": {
         "kind": "crates",
         "name": "dseams",
-        "version": "2.16.1"
+        "version": "2.16.3"
       },
       "live": true
     },
     {
       "id": "julia",
       "label": "Julia",
-      "version": "2.14.0",
+      "version": "2.16.3",
       "book": "https://julia.dseams.info/",
       "registry": {
         "kind": "julia_github",
         "name": "Dseams.jl",
-        "version": "2.14.0"
+        "version": "2.16.3"
       },
       "live": false
     },
@@ -45,12 +45,12 @@
       "label": "R",
       "page_command": "remotes::install_github(\"d-SEAMS/dseams-r\")",
       "command": "install.packages(\"remotes\", repos = \"https://cloud.r-project.org\"); remotes::install_github(\"d-SEAMS/dseams-r\")",
-      "version": "2.16.1",
+      "version": "2.16.3",
       "book": "https://r.dseams.info/",
       "registry": {
         "kind": "cran",
         "name": "dseams",
-        "version": "2.14.0"
+        "version": "2.16.3"
       },
       "live": false
     },
@@ -59,12 +59,12 @@
       "label": "Lua",
       "page_command": "luarocks install dseams",
       "command": "luarocks install dseams",
-      "version": "2.16.1",
+      "version": "2.16.3",
       "book": "https://lua.dseams.info/",
       "registry": {
         "kind": "luarocks",
         "name": "dseams",
-        "version": "2.16.1-1"
+        "version": "2.16.3-1"
       },
       "live": true
     },
@@ -73,12 +73,12 @@
       "label": "Fortran",
       "page_command": "git = \"https://github.com/d-SEAMS/dseams-fortran\"",
       "command": "dseams = { git = \"https://github.com/d-SEAMS/dseams-fortran\" }",
-      "version": "2.16.1",
+      "version": "2.16.3",
       "book": "https://fortran.dseams.info/",
       "registry": {
         "kind": "github_tag",
         "name": "dseams-fortran",
-        "version": "v2.16.1"
+        "version": "v2.16.3"
       },
       "live": false
     },
@@ -101,12 +101,12 @@
       "label": "CLI / C++",
       "page_command": "pixi run build",
       "command": "pixi run build",
-      "version": "2.16.1",
+      "version": "2.16.3",
       "book": "https://docs.dseams.info/",
       "registry": {
         "kind": "github_tag",
         "name": "seams-core",
-        "version": "v2.16.1"
+        "version": "v2.16.3"
       },
       "live": true
     },
@@ -115,12 +115,12 @@
       "label": "linkcell",
       "page_command": "pip install linkcell numpy",
       "command": "pip install linkcell numpy",
-      "version": "0.4.2",
+      "version": "0.8.1",
       "book": "https://linkcell.dseams.info/",
       "registry": {
         "kind": "crates",
         "name": "linkcell",
-        "version": "0.4.2"
+        "version": "0.8.1"
       },
       "live": true
     }

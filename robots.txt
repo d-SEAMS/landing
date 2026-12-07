@@ -1,4 +1,8 @@
 User-agent: *
 Allow: /
+Content-Signal: search=yes, ai-input=yes, ai-train=yes
 
 Sitemap: https://dseams.info/sitemap.xml
+
+# Markdown index: https://dseams.info/llms.txt
+# Full documentation: https://dseams.info/llms-full.txt

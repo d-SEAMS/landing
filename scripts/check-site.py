@@ -817,8 +817,15 @@ def check_seo(site: Path, index: PageParser) -> list[str]:
         text = robots.read_text(encoding="utf-8")
         if "User-agent: *" not in text or "Allow: /" not in text:
             failures.append("robots.txt: crawlers must be allowed")
+        if "Content-Signal:" not in text:
+            failures.append("robots.txt: missing Content-Signal directive")
         if "Sitemap: https://dseams.info/sitemap.xml" not in text:
             failures.append("robots.txt: missing sitemap URL")
+
+    for asset in ("llms.txt", "llms-full.txt"):
+        target = site / asset
+        if not target.is_file() or target.stat().st_size == 0:
+            failures.append(f"{asset}: missing or empty")
 
     sitemap = site / "sitemap.xml"
     if not sitemap.is_file():
