@@ -1,0 +1,31 @@
+# EditorConfig for d-SEAMS repositories
+root = true
+
+[*]
+charset = utf-8
+end_of_line = lf
+insert_final_newline = true
+trim_trailing_whitespace = true
+indent_style = space
+indent_size = 2
+
+[*.{cpp,hpp,cc,hh,c,h,toml,yaml,yml,json,lua,fnl,jl,R,r,nix,sh,bash,meson}]
+indent_size = 2
+
+[*.{rs,py,f90,f95,f03,f08,F90}]
+indent_size = 4
+
+[*.rs]
+max_line_length = 100
+
+[*.py]
+max_line_length = 100
+
+[*.{md,org,rst}]
+trim_trailing_whitespace = false
+
+[Makefile]
+indent_style = tab
+
+[justfile]
+indent_size = 4
