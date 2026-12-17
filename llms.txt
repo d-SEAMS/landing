@@ -2,7 +2,7 @@
 
 > Deferred Structural Elucidation Analysis for Molecular Simulations: one C++20 engine with a stable C ABI (`libseams`) and native bindings in Python, Rust, Julia, R, Lua/Fennel, Fortran, and PLUMED for classifying cubic, hexagonal, interfacial, and clathrate ice phases, isolating hexagonal and double-diamond cages, enumerating Franzblau primitive rings, measuring hydrogen-bond lifetimes, and constructing periodic Voronoi tessellations.
 
-All language bindings share the same `seams-core` engine (v2.16.3), giving identical numerical counts across CLI, C, C++, Python, Rust, Julia, R, Lua/Fennel, and Fortran.
+All language bindings share the same `seams-core` engine (v2.18.4), giving identical numerical counts across CLI, C, C++, Python, Rust, Julia, R, Lua/Fennel, and Fortran.
 
 ## Core engine and CLI
 
@@ -22,6 +22,7 @@ All language bindings share the same `seams-core` engine (v2.16.3), giving ident
 ## Standalone libraries
 
 - [linkcell](https://linkcell.dseams.info/): Periodic linked-cell k-nearest neighbours and cutoff pair lists for orthogonal and triclinic cells (`pip install linkcell numpy`, `cargo add linkcell`, [repo](https://github.com/d-SEAMS/linkcell)).
+- [rgsafemath](https://rgsafemath.rgoswami.me/): Optional certified compensated floating-point (Dot2/Neumaier), Ozaki Scheme II, and permutation-invariant arithmetic backend (`v0.6.0`, [repo](https://github.com/OmniPotentRPC/rgsafemath)).
 
 ## Community and citation
 

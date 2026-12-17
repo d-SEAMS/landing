@@ -3,7 +3,7 @@
 > Deferred Structural Elucidation Analysis for Molecular Simulations (d-SEAMS) is a free, open-source C++20 engine with a stable C ABI (`libseams`) and native bindings in Python, Rust, Julia, R, Lua/Fennel, Fortran, and PLUMED for analyzing ice, clathrate hydrates, confined water, brine rejection, and hydrogen-bond networks in molecular dynamics trajectories.
 
 - Home: https://dseams.info/
-- Engine release: 2.16.3
+- Engine release: 2.18.4
 - License: MIT
 - Primary paper: R. Goswami, A. Goswami, and J. K. Singh, "d-SEAMS: Deferred Structural Elucidation Analysis for Molecular Simulations", *J. Chem. Inf. Model.* 2020, 60 (4), 2169–2177. DOI: https://doi.org/10.1021/acs.jcim.0c00031
 
@@ -28,6 +28,7 @@
 | Fortran (`dseams-fortran`) | fpm Git dependency `d-SEAMS/dseams-fortran` | https://fortran.dseams.info/ | https://fortran.dseams.info/llms.txt | https://fortran.dseams.info/llms-full.txt |
 | PLUMED (`dseams-plumed`) | `pixi run build` | https://plumed.dseams.info/ | — | — |
 | `linkcell` (standalone library) | `pip install linkcell numpy` / `cargo add linkcell` | https://linkcell.dseams.info/ | — | — |
+| `rgsafemath` (optional certified arithmetic) | `pip install rgsafemath` / `cargo add rgsafemath-core` | https://rgsafemath.rgoswami.me/ | https://rgsafemath.rgoswami.me/llms.txt | https://rgsafemath.rgoswami.me/llms-full.txt |
 
 ## Citation (BibTeX)
 

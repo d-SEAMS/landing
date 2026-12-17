@@ -1,10 +1,8 @@
 # Cocogitto configuration for d-SEAMS/landing.
-# The default branch is master.
-# Early history used "<area>: <summary>" subjects. Those areas stay
-# accepted so `cog check` can read the existing log. They are omitted
-# from the changelog and do not bump the version.
-# New commits use the types above this historical block.
-from_latest_tag = false
+# The default branch is master (deployed live by Netlify for dseams.info).
+# Early history used "<area>: <summary>" subjects and two GitHub UI
+# Revert/Reapply commits; from_latest_tag scopes `cog check` to releases.
+from_latest_tag = true
 ignore_merge_commits = true
 ignore_fixup_commits = true
 disable_changelog = false
