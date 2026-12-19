@@ -311,7 +311,9 @@ print(frame.cages())</code></pre>
                 <pre class="cmd-box"><code>git clone https://github.com/d-SEAMS/seams-core &amp;&amp; cd seams-core &amp;&amp; pixi run build</code></pre>
                 <button type="button" class="copy-btn" data-copy="git clone https://github.com/d-SEAMS/seams-core && cd seams-core && pixi run build">Copy</button>
               </div>
-              <pre class="code-box"><code>./bbdir/seams chill-plus input/traj/interface_f0.lammpstrj --cutoff 3.5 --type 1 --layers --axis 2
+              <p>Check the linked <a href="https://rgsafemath.rgoswami.me/">rgsafemath</a> version with <code>--features</code>. The <a href="https://wiki.dseams.info/explanation/rgsafemath/">arithmetic guide</a> compares ice counts with compensated products and reproducible sums.</p>
+              <pre class="code-box"><code>./bbdir/seams --features
+SEAMS_PRODUCT=dot2 SEAMS_SUM=neumaier ./bbdir/seams chill-plus input/traj/interface_f0.lammpstrj --cutoff 3.5 --type 1 --layers --axis 2
 ./bbdir/seams cages input/traj/genice_sII.lammpstrj --cutoff 3.5 --type 1 --graph cutoff --signature 512+51264</code></pre>
             </article>
 

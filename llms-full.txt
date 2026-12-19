@@ -4,6 +4,7 @@
 
 - Home: https://dseams.info/
 - Engine release: 2.18.8
+- [Arithmetic guide](https://wiki.dseams.info/explanation/rgsafemath/). The 2.19 source build enables rgsafemath 0.9.0 by default. `seams --features` reports the linked version. Choose `SEAMS_PRODUCT=dot2 SEAMS_SUM=neumaier` for compensated arithmetic or set both variables to `repro` for reproducible products and sums. Set them before the process loads the engine.
 - License: MIT
 - Primary paper: R. Goswami, A. Goswami, and J. K. Singh, "d-SEAMS: Deferred Structural Elucidation Analysis for Molecular Simulations", *J. Chem. Inf. Model.* 2020, 60 (4), 2169–2177. DOI: https://doi.org/10.1021/acs.jcim.0c00031
 
@@ -28,7 +29,7 @@
 | Fortran (`dseams-fortran`) | fpm Git dependency `d-SEAMS/dseams-fortran` | https://fortran.dseams.info/ | https://fortran.dseams.info/llms.txt | https://fortran.dseams.info/llms-full.txt |
 | PLUMED (`dseams-plumed`) | `pixi run build` | https://plumed.dseams.info/ | — | — |
 | `linkcell` (standalone library) | `pip install linkcell numpy` / `cargo add linkcell` | https://linkcell.dseams.info/ | — | — |
-| `rgsafemath` (optional certified arithmetic) | `pip install rgsafemath` / `cargo add rgsafemath-core` | https://rgsafemath.rgoswami.me/ | https://rgsafemath.rgoswami.me/llms.txt | https://rgsafemath.rgoswami.me/llms-full.txt |
+| `rgsafemath` (arithmetic library) | `pip install rgsafemath` / `cargo add rgsafemath-core` | https://rgsafemath.rgoswami.me/ | https://rgsafemath.rgoswami.me/llms.txt | https://rgsafemath.rgoswami.me/llms-full.txt |
 
 ## Citation (BibTeX)
 
