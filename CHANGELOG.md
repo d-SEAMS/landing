@@ -5,7 +5,25 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-This repository has no `vX.Y.Z` release tag yet. The notes below summarize `master`.
+This repository tags aligned landing snapshots (`v2.18.4`, `v2.18.5`, `v2.18.7`) tracking `d-SEAMS` release waves.
+
+## [2.18.7] - 2026-12-19
+
+### Changed
+
+- Aligned `index.html` JSON-LD `softwareVersion`, `install.json`, `llms.txt`, and `llms-full.txt` with `seams-core` and all language bindings (`PydSEAMSlib`, `dseams-rs`, `Dseams.jl`, `dseams-r`, `yodaStruct`, `dseams-fortran`) `v2.18.7`, `dseams-plumed` `v0.5.4`, `linkcell` `v0.8.6`, and `rgsafemath` `v0.7.0`.
+
+## [2.18.5] - 2026-12-17
+
+### Changed
+
+- Aligned landing site metadata and registry pins with `d-SEAMS` `v2.18.5` and `dseams-plumed` `v0.5.2`, integrated Snapper toggle, Antics error reporting, and eager local footer badges, and hardened `site.yml` workflow action pins.
+
+## [2.18.4] - 2026-12-17
+
+### Added
+
+- Harmonized TurtleTech standards config (`.editorconfig`, `SECURITY.md`, `cog.toml`, `CHANGELOG.md`) and aligned `dseams.info` metadata with `d-SEAMS` `2.18.4`, `linkcell` `0.8.6`, and `rgsafemath` `0.6.0`.
 
 ## [Unreleased]
 
@@ -14,15 +32,15 @@ This repository has no `vX.Y.Z` release tag yet. The notes below summarize `mast
 - Science-first [dseams.info](https://dseams.info/) page, with the 2.x split, stills, and a nix walkthrough.
 - Standalone linkcell section, including a vesin comparison.
 - Forthcoming d-SEAMS 2.0 citation, LuaRocks install notes, and a link to the 2.x release.
-- `llms.txt`, `llms-full.txt`, and Content-Signal metadata aligned with the v2.16.3 site description.
+- `llms.txt`, `llms-full.txt`, and Content-Signal metadata tracking the current `d-SEAMS` release wave.
 - JSON-LD `softwareVersion` check against `install.json`, plus external-link and DOI checks.
 
 ### Fixed
 
 - Repository links name each upstream owner. `readcon-core` is under lode-org.
-- The page describes seams-core 2.14.0, and the linkcell vesin claim matches the library.
+- Page descriptions and `install.json` pins track the released `seams-core` and `linkcell` versions.
 - Install names follow the released CLI. Keyboard navigation is part of the public page contract.
-- Rust, engine, and PLUMED pins track the current releases. Link checks retry transient timeouts.
+- Python, Rust, Julia, R, Lua, Fortran, engine, PLUMED, `linkcell`, and `rgsafemath` pins track current releases. Link checks retry transient timeouts.
 
 ### Changed
 
