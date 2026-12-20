@@ -23,7 +23,7 @@
 | Engine & CLI (`seams-core`) | `pixi run build` | https://docs.dseams.info/ | https://docs.dseams.info/llms.txt | https://docs.dseams.info/llms-full.txt |
 | Python (`pydseamslib`) | `pip install pydseamslib` | https://python.dseams.info/ | https://python.dseams.info/llms.txt | https://python.dseams.info/llms-full.txt |
 | Rust (`dseams`) | `cargo add dseams --features bundled` | https://rust.dseams.info/ | https://rust.dseams.info/llms.txt | https://rust.dseams.info/llms-full.txt |
-| Julia (`Dseams.jl`) | `Pkg.add(url="https://github.com/d-SEAMS/Dseams.jl")` | https://julia.dseams.info/ | https://julia.dseams.info/llms.txt | https://julia.dseams.info/llms-full.txt |
+| Julia (`Dseams.jl`) | [Use a local engine](https://github.com/d-SEAMS/Dseams.jl#a-local-engine-build) with `SEAMS_LIB`, `SEAMS_LANG_LIB` and `julia --project=. dev/develop_jll.jl` from a Dseams.jl checkout | https://julia.dseams.info/ | https://julia.dseams.info/llms.txt | https://julia.dseams.info/llms-full.txt |
 | R (`dseams`) | `remotes::install_github("d-SEAMS/dseams-r")` | https://r.dseams.info/ | https://r.dseams.info/llms.txt | https://r.dseams.info/llms-full.txt |
 | Lua / Fennel (`yodaStruct`) | `luarocks install dseams` | https://lua.dseams.info/ | https://lua.dseams.info/llms.txt | https://lua.dseams.info/llms-full.txt |
 | Fortran (`dseams-fortran`) | fpm Git dependency `d-SEAMS/dseams-fortran` | https://fortran.dseams.info/ | https://fortran.dseams.info/llms.txt | https://fortran.dseams.info/llms-full.txt |
