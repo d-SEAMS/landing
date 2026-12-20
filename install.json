@@ -123,6 +123,20 @@
         "version": "0.8.7"
       },
       "live": true
+    },
+    {
+      "id": "rgsafemath",
+      "label": "rgsafemath",
+      "page_command": "pip install rgsafemath==0.9.0",
+      "command": "pip install rgsafemath==0.9.0",
+      "version": "0.9.0",
+      "book": "https://rgsafemath.rgoswami.me/",
+      "registry": {
+        "kind": "pypi",
+        "name": "rgsafemath",
+        "version": "0.9.0"
+      },
+      "live": true
     }
   ]
 }

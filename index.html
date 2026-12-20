@@ -181,6 +181,7 @@
             <a href="https://plumed.dseams.info/">PLUMED</a>
             <span class="docs-menu-label docs-menu-sep">Libraries</span>
             <a href="https://linkcell.dseams.info/">linkcell</a>
+            <a href="https://rgsafemath.rgoswami.me/">rgsafemath</a>
           </div>
         </details>
         <a href="https://wiki.dseams.info/">Wiki</a>
@@ -311,7 +312,7 @@ print(frame.cages())</code></pre>
                 <pre class="cmd-box"><code>git clone https://github.com/d-SEAMS/seams-core &amp;&amp; cd seams-core &amp;&amp; pixi run build</code></pre>
                 <button type="button" class="copy-btn" data-copy="git clone https://github.com/d-SEAMS/seams-core && cd seams-core && pixi run build">Copy</button>
               </div>
-              <p>Check the linked <a href="https://rgsafemath.rgoswami.me/">rgsafemath</a> version with <code>--features</code>. The <a href="https://wiki.dseams.info/explanation/rgsafemath/">arithmetic guide</a> compares ice counts with compensated products and reproducible sums.</p>
+              <p>Check the linked <a href="#rgsafemath">rgsafemath</a> version with <code>--features</code>. The <a href="https://wiki.dseams.info/explanation/rgsafemath/">arithmetic guide</a> compares ice counts with compensated products and reproducible sums.</p>
               <pre class="code-box"><code>./bbdir/seams --features
 SEAMS_PRODUCT=dot2 SEAMS_SUM=neumaier ./bbdir/seams chill-plus input/traj/interface_f0.lammpstrj --cutoff 3.5 --type 1 --layers --axis 2
 ./bbdir/seams cages input/traj/genice_sII.lammpstrj --cutoff 3.5 --type 1 --graph cutoff --signature 512+51264</code></pre>
@@ -510,6 +511,37 @@ box = np.diag([10.0, 10.0, 10.0])
 i, j, S, d = NeighborList(cutoff=1.5, full_list=True, sorted=True).compute(
     xyz, box, periodic=True, quantities="ijSd"
 )</code></pre>
+        </article>
+      </div>
+    </section>
+
+    <section class="band band-library" id="rgsafemath">
+      <div class="shell">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Libraries</p>
+            <h2>rgsafemath</h2>
+          </div>
+          <p class="section-note">The engine uses rgsafemath for bond correlations and ring weights. The <a href="https://wiki.dseams.info/explanation/rgsafemath/">arithmetic guide</a> shows how to choose products and sums for all six bindings.</p>
+        </div>
+        <article class="library-card">
+          <div class="panel-top">
+            <div>
+              <h3>Reproducible sums in Python</h3>
+              <p>When two large terms cancel, the order of addition can determine whether a small term survives. In this example, both orders give 1.0. Install the Python package to use the library directly.</p>
+            </div>
+            <a class="book-link" href="https://rgsafemath.rgoswami.me/">Open rgsafemath book</a>
+          </div>
+          <div class="cmd-row">
+            <pre class="cmd-box"><code>pip install rgsafemath==0.9.0</code></pre>
+            <button type="button" class="copy-btn" data-copy="pip install rgsafemath==0.9.0">Copy</button>
+          </div>
+          <pre class="code-box"><code>import numpy as np
+import rgsafemath as safe
+
+x = np.array([1e16, 1.0, -1e16])
+assert safe.repro_sum(x) == 1.0
+assert safe.repro_sum(x[[0, 2, 1]]) == 1.0</code></pre>
         </article>
       </div>
     </section>
