@@ -11,7 +11,7 @@ This repository tags aligned landing snapshots (`v2.18.4`, `v2.18.5`, `v2.18.7`,
 
 ### Changed
 
-- Point the engine, Rust, R, Lua and Fortran examples at d-SEAMS 2.19.0. The Julia instructions use the matching source revision with a local engine.
+- Point the engine, Python, Rust, R, Lua and Fortran examples at d-SEAMS 2.19.0. The Julia instructions use the matching source revision with a local engine.
 
 ### Added
 
