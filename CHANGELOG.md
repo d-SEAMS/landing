@@ -7,6 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 This repository tags aligned landing snapshots (`v2.18.4`, `v2.18.5`, `v2.18.7`, `v2.18.8`) tracking `d-SEAMS` release waves.
 
+## [Unreleased]
+
+### Changed
+
+- Point the engine, Rust, R, Lua and Fortran examples at d-SEAMS 2.19.0. The Julia instructions use the matching source revision with a local engine.
+
+### Added
+
+- The rgsafemath section shows a cancellation example in Python. The registry check verifies the 0.9.0 package used in the example.
+
 ## [2.18.8] - 2026-12-19
 
 ### Changed
