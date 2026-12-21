@@ -2,7 +2,7 @@
 
 > Deferred Structural Elucidation Analysis for Molecular Simulations: one C++20 engine with a stable C ABI (`libseams`) and native bindings in Python, Rust, Julia, R, Lua/Fennel, Fortran, and PLUMED for classifying cubic, hexagonal, interfacial, and clathrate ice phases, isolating hexagonal and double-diamond cages, enumerating Franzblau primitive rings, measuring hydrogen-bond lifetimes, and constructing periodic Voronoi tessellations.
 
-The CLI, C, C++, Python, Rust, Julia, R, Lua/Fennel and Fortran interfaces use `seams-core` (v2.19.0). Compare the same frame, atom type, neighbour rule and arithmetic settings across bindings.
+The CLI, C, C++, and Python interfaces use `seams-core` v2.19.1, while the packaged Rust, Julia, R, Lua/Fennel, and Fortran interfaces currently ship v2.19.0. Compare the same frame, atom type, neighbour rule and arithmetic settings across bindings.
 
 ## Core engine and CLI
 
@@ -22,7 +22,7 @@ The CLI, C, C++, Python, Rust, Julia, R, Lua/Fennel and Fortran interfaces use `
 ## Standalone libraries
 
 - [linkcell](https://linkcell.dseams.info/): Periodic linked-cell k-nearest neighbours and cutoff pair lists for orthogonal and triclinic cells (`pip install linkcell numpy`, `cargo add linkcell`, [repo](https://github.com/d-SEAMS/linkcell)).
-- [rgsafemath](https://rgsafemath.rgoswami.me/) supplies compensated dot products and sums, Ozaki Scheme II and reproducible arithmetic. The 2.19.0 source build enables [v0.9.0](https://github.com/OmniPotentRPC/rgsafemath/tree/v0.9.0) by default. See the [arithmetic guide](https://wiki.dseams.info/explanation/rgsafemath/).
+- [rgsafemath](https://rgsafemath.rgoswami.me/) supplies compensated dot products and sums, Ozaki Scheme II and reproducible arithmetic. The 2.19.1 source build enables [v0.9.0](https://github.com/OmniPotentRPC/rgsafemath/tree/v0.9.0) by default. See the [arithmetic guide](https://wiki.dseams.info/explanation/rgsafemath/).
 
 ## Community and citation
 

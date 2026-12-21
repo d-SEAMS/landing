@@ -11,7 +11,7 @@ This repository tags aligned landing snapshots (`v2.18.4`, `v2.18.5`, `v2.18.7`,
 
 ### Changed
 
-- Point the engine, Python, Rust, R, Lua and Fortran examples at d-SEAMS 2.19.0. The Julia instructions use the matching source revision with a local engine.
+- Point `seams-core` and `pydseamslib` at `2.19.1` (`index.html` JSON-LD `softwareVersion` and CLI panel, `install.json`, `llms.txt`, and `llms-full.txt`); keep Rust, R, Lua (`2.19.0-1`), and Fortran at `2.19.0`, with Julia using the matching `2.19.0` source revision and a local engine.
 
 ### Added
 
@@ -41,7 +41,7 @@ This repository tags aligned landing snapshots (`v2.18.4`, `v2.18.5`, `v2.18.7`,
 
 - Harmonized TurtleTech standards config (`.editorconfig`, `SECURITY.md`, `cog.toml`, `CHANGELOG.md`) and aligned `dseams.info` metadata with `d-SEAMS` `2.18.4`, `linkcell` `0.8.6`, and `rgsafemath` `0.6.0`.
 
-## [Unreleased]
+## Pre-2.18.4
 
 ### Added
 
