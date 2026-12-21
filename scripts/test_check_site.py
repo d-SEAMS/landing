@@ -5,6 +5,8 @@ from __future__ import annotations
 import importlib.util
 import unittest
 from pathlib import Path
+from unittest import mock
+from urllib.error import HTTPError
 
 
 MODULE_PATH = Path(__file__).with_name("check-site.py")
@@ -12,6 +14,12 @@ SPEC = importlib.util.spec_from_file_location("check_site", MODULE_PATH)
 assert SPEC is not None and SPEC.loader is not None
 CHECK_SITE = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(CHECK_SITE)
+
+REGISTRIES_PATH = Path(__file__).with_name("check-registries.py")
+REGISTRIES_SPEC = importlib.util.spec_from_file_location("check_registries", REGISTRIES_PATH)
+assert REGISTRIES_SPEC is not None and REGISTRIES_SPEC.loader is not None
+CHECK_REGISTRIES = importlib.util.module_from_spec(REGISTRIES_SPEC)
+REGISTRIES_SPEC.loader.exec_module(CHECK_REGISTRIES)
 
 
 class ForthcomingNoticeTests(unittest.TestCase):
@@ -249,6 +257,115 @@ class JsonLdTests(unittest.TestCase):
             "index.html: softwareVersion '2.14.0' != install.json engine '2.14.1'",
             failures,
         )
+
+
+class CheckRegistriesTests(unittest.TestCase):
+    def _pinned_entry(self) -> dict:
+        return {
+            "id": "rgsafemath",
+            "page_command": "pip install rgsafemath==0.9.0",
+            "command": "pip install rgsafemath==0.9.0",
+            "version": "0.9.0",
+            "live": True,
+            "registry": {"kind": "pypi", "name": "rgsafemath", "version": "0.9.0"},
+        }
+
+    def test_pinned_pypi_entry_checks_requested_release(self) -> None:
+        entry = self._pinned_entry()
+        with mock.patch.object(
+            CHECK_REGISTRIES,
+            "fetch_json",
+            return_value={"info": {"yanked": False}, "urls": [{"yanked": False}]},
+        ) as fetch_json:
+            self.assertEqual(CHECK_REGISTRIES.check_entry(entry), [])
+            fetch_json.assert_called_once_with("https://pypi.org/pypi/rgsafemath/0.9.0/json")
+
+    def test_pinned_pypi_entry_fails_when_release_missing_or_yanked(self) -> None:
+        entry = self._pinned_entry()
+        url = "https://pypi.org/pypi/rgsafemath/0.9.0/json"
+        for label, payload in (
+            ("file_yanked", {"urls": [{"yanked": True}]}),
+            ("info_yanked", {"info": {"yanked": True}, "urls": [{"yanked": False}]}),
+            ("empty_urls", {"urls": []}),
+        ):
+            with (
+                self.subTest(case=label),
+                mock.patch.object(CHECK_REGISTRIES, "fetch_json", return_value=payload),
+            ):
+                self.assertEqual(
+                    CHECK_REGISTRIES.check_entry(entry),
+                    ["rgsafemath: PyPI missing rgsafemath 0.9.0"],
+                )
+
+        with mock.patch.object(
+            CHECK_REGISTRIES,
+            "fetch_json",
+            side_effect=HTTPError(url, 404, "Not Found", {}, None),
+        ):
+            self.assertEqual(
+                CHECK_REGISTRIES.check_entry(entry),
+                ["rgsafemath: PyPI missing rgsafemath 0.9.0"],
+            )
+
+        with mock.patch.object(
+            CHECK_REGISTRIES,
+            "fetch_json",
+            side_effect=HTTPError(url, 503, "Service Unavailable", {}, None),
+        ):
+            failures = CHECK_REGISTRIES.check_entry(entry)
+            self.assertEqual(len(failures), 1)
+            self.assertIn("rgsafemath: registry lookup failed:", failures[0])
+
+    def test_pypi_is_pinned_boundaries_and_fallbacks(self) -> None:
+        self.assertTrue(
+            CHECK_REGISTRIES.pypi_is_pinned(
+                {"command": "pip install rgsafemath==0.9.0"}, "rgsafemath", "0.9.0"
+            )
+        )
+        for cmd in (
+            None,
+            "",
+            "pip install rgsafemath==0.9.0.1",
+            "pip install my-rgsafemath==0.9.0",
+            "pip install rgsafemath==0.9.0+local",
+        ):
+            with self.subTest(cmd=cmd):
+                self.assertFalse(
+                    CHECK_REGISTRIES.pypi_is_pinned({"page_command": cmd}, "rgsafemath", "0.9.0")
+                )
+        self.assertFalse(
+            CHECK_REGISTRIES.pypi_is_pinned(
+                {"page_command": "pip install rgsafemath=="}, "rgsafemath", ""
+            )
+        )
+
+    def test_unpinned_pypi_entry_checks_latest_version(self) -> None:
+        entry = {
+            "id": "python",
+            "page_command": "pip install pydseamslib",
+            "command": "pip install pydseamslib==2.19.1",
+            "version": "2.19.1",
+            "live": True,
+            "registry": {"kind": "pypi", "name": "pydseamslib", "version": "2.19.1"},
+        }
+        with mock.patch.object(
+            CHECK_REGISTRIES,
+            "fetch_json",
+            return_value={"info": {"version": "2.19.1"}},
+        ) as fetch_json:
+            self.assertEqual(CHECK_REGISTRIES.check_entry(entry), [])
+            fetch_json.assert_called_once_with("https://pypi.org/pypi/pydseamslib/json")
+
+        with mock.patch.object(
+            CHECK_REGISTRIES,
+            "fetch_json",
+            return_value={"info": {"version": "2.19.0"}},
+        ) as fetch_json:
+            self.assertEqual(
+                CHECK_REGISTRIES.check_entry(entry),
+                ["python: PyPI has 2.19.0, want 2.19.1"],
+            )
+            fetch_json.assert_called_once_with("https://pypi.org/pypi/pydseamslib/json")
 
 
 if __name__ == "__main__":

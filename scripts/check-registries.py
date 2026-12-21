@@ -31,6 +31,34 @@ def pypi_version(name: str) -> str:
     return str(data["info"]["version"])
 
 
+def pypi_has_version(name: str, want: str) -> bool:
+    try:
+        data = fetch_json(f"https://pypi.org/pypi/{name}/{want}/json")
+    except HTTPError as exc:
+        if exc.code == 404:
+            return False
+        raise
+    if not isinstance(data, dict):
+        return False
+    info = data.get("info")
+    if isinstance(info, dict):
+        if info.get("yanked", False):
+            return False
+        if "version" in info and str(info["version"]) != want:
+            return False
+    urls = data.get("urls") or []
+    return any(isinstance(item, dict) and not item.get("yanked", False) for item in urls)
+
+
+def pypi_is_pinned(entry: dict, name: str, want: str) -> bool:
+    if not want:
+        return False
+    # page_command governs pinning because readers copy and run page_command.
+    page_cmd = entry.get("page_command", entry.get("command", "")) or ""
+    pattern = rf"(?<![A-Za-z0-9._-]){re.escape(name)}=={re.escape(want)}(?![A-Za-z0-9._+-])"
+    return re.search(pattern, page_cmd) is not None
+
+
 def crates_version(name: str, want: str) -> bool:
     data = fetch_json(f"https://crates.io/api/v1/crates/{name}")
     versions = {v["num"] for v in data.get("versions", [])}
@@ -97,9 +125,13 @@ def check_entry(entry: dict) -> list[str]:
 
     try:
         if kind == "pypi":
-            got = pypi_version(reg["name"])
-            if got != want:
-                failures.append(f"{entry['id']}: PyPI has {got}, want {want}")
+            if pypi_is_pinned(entry, reg["name"], want):
+                if not pypi_has_version(reg["name"], want):
+                    failures.append(f"{entry['id']}: PyPI missing {reg['name']} {want}")
+            else:
+                got = pypi_version(reg["name"])
+                if got != want:
+                    failures.append(f"{entry['id']}: PyPI has {got}, want {want}")
         elif kind == "crates":
             if not crates_version(reg["name"], want):
                 failures.append(f"{entry['id']}: crates.io missing {reg['name']} {want}")
@@ -125,7 +157,7 @@ def check_entry(entry: dict) -> list[str]:
             failures.append(f"{entry['id']}: Julia package not in General registry yet")
         else:
             failures.append(f"{entry['id']}: unknown registry kind {kind}")
-    except (HTTPError, URLError, KeyError, ValueError, json.JSONDecodeError) as exc:
+    except (HTTPError, URLError, TimeoutError, KeyError, ValueError, json.JSONDecodeError) as exc:
         failures.append(f"{entry['id']}: registry lookup failed: {exc}")
     return failures
 
