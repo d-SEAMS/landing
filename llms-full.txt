@@ -3,7 +3,7 @@
 > Deferred Structural Elucidation Analysis for Molecular Simulations (d-SEAMS) is a free, open-source C++20 engine with a stable C ABI (`libseams`) and native bindings in Python, Rust, Julia, R, Lua/Fennel, Fortran, and PLUMED for analyzing ice, clathrate hydrates, confined water, brine rejection, and hydrogen-bond networks in molecular dynamics trajectories.
 
 - Home: https://dseams.info/
-- Engine release: 2.19.1
+- Engine release: 2.19.1 (CLI, C, C++, and Python ship 2.19.1; Rust, Julia, R, Lua/Fennel, and Fortran currently ship 2.19.0)
 - [Arithmetic guide](https://wiki.dseams.info/explanation/rgsafemath/). The 2.19.1 source build enables rgsafemath 0.9.0 by default. `seams --features` reports the linked version. Choose `SEAMS_PRODUCT=dot2 SEAMS_SUM=neumaier` for compensated arithmetic or set both variables to `repro` for reproducible products and sums. Set them before the process loads the engine.
 - License: MIT
 - Primary paper: R. Goswami, A. Goswami, and J. K. Singh, "d-SEAMS: Deferred Structural Elucidation Analysis for Molecular Simulations", *J. Chem. Inf. Model.* 2020, 60 (4), 2169–2177. DOI: https://doi.org/10.1021/acs.jcim.0c00031
@@ -29,7 +29,7 @@
 | Fortran (`dseams-fortran`) | fpm Git dependency `d-SEAMS/dseams-fortran` at `v2.19.0` | https://fortran.dseams.info/ | https://fortran.dseams.info/llms.txt | https://fortran.dseams.info/llms-full.txt |
 | PLUMED (`dseams-plumed`) | `pixi run build` | https://plumed.dseams.info/ | — | — |
 | `linkcell` (standalone library) | `pip install linkcell numpy` / `cargo add linkcell` | https://linkcell.dseams.info/ | — | — |
-| `rgsafemath` (arithmetic library) | `pip install rgsafemath` / `cargo add rgsafemath-core` | https://rgsafemath.rgoswami.me/ | https://rgsafemath.rgoswami.me/llms.txt | https://rgsafemath.rgoswami.me/llms-full.txt |
+| `rgsafemath` (arithmetic library) | `pip install rgsafemath==0.9.0` / `cargo add rgsafemath-core` | https://rgsafemath.rgoswami.me/ | https://rgsafemath.rgoswami.me/llms.txt | https://rgsafemath.rgoswami.me/llms-full.txt |
 
 ## Citation (BibTeX)
 
