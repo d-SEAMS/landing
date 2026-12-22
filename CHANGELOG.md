@@ -5,13 +5,17 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-This repository tags aligned landing snapshots (`v2.18.4`, `v2.18.5`, `v2.18.7`, `v2.18.8`) tracking `d-SEAMS` release waves.
+This repository tags aligned landing snapshots (`v2.18.4`, `v2.18.5`, `v2.18.7`, `v2.18.8`, `v2.20.0`) tracking `d-SEAMS` release waves.
 
 ## [Unreleased]
 
+## [2.20.0] - 2026-12-22
+
 ### Changed
 
-- Point `seams-core` and `pydseamslib` at `2.19.1` (`index.html` JSON-LD `softwareVersion` and CLI panel, `install.json`, `llms.txt`, and `llms-full.txt`); keep Rust, R, Lua (`2.19.0-1`), and Fortran at `2.19.0`, with Julia using the matching `2.19.0` source revision and a local engine.
+- Aligned `index.html` JSON-LD `softwareVersion` and install panels, `install.json`, `llms.txt`, and `llms-full.txt` with `seams-core` and all language bindings (`PydSEAMSlib`, `dseams-rs`, `Dseams.jl`, `dseams-r`, `yodaStruct`, `dseams-fortran`) `v2.20.0`, `dseams-plumed` `v0.5.5`, `linkcell` `v0.8.7`, and `rgsafemath` `v0.9.0`.
+- The Julia entries point to the `v2.20.0` source, which fetches the engine of the same release on x86_64 Linux.
+- The Lua panel configures a source checkout with `meson setup bbdir`. The engine needs `rgsafemath`, and `--wrap-mode=nofallback` kept Meson from fetching it.
 
 ### Added
 

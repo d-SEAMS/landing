@@ -515,7 +515,7 @@ def check_contract(site: Path, index: PageParser) -> list[str]:
         "clathrate",
         "pixi run build",
         "remotes::install_github",
-        "meson setup bbdir --wrap-mode=nofallback",
+        "meson setup bbdir",
         "dseams-fortran",
         "dseams-plumed",
     )
