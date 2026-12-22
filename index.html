@@ -382,7 +382,7 @@ primitive_rings(frame, graph = "cutoff", max_depth = 6L)</code></pre>
                 <pre class="cmd-box"><code>luarocks install dseams</code></pre>
                 <button type="button" class="copy-btn" data-copy="luarocks install dseams">Copy</button>
               </div>
-              <p>For a source checkout, configure the build with <code>meson setup bbdir --wrap-mode=nofallback</code>.</p>
+              <p>For a source checkout, configure the build with <code>meson setup bbdir</code>.</p>
               <pre class="code-box"><code>local dseams = require("dseams")
 local cloud = dseams.read("water.lammpstrj")
 print(dseams.chill_plus(cloud, {cutoff = 3.5}))</code></pre>

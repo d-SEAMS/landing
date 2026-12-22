@@ -12,6 +12,7 @@ This repository tags aligned landing snapshots (`v2.18.4`, `v2.18.5`, `v2.18.7`,
 ### Changed
 
 - Point `seams-core` and `pydseamslib` at `2.19.1` (`index.html` JSON-LD `softwareVersion` and CLI panel, `install.json`, `llms.txt`, and `llms-full.txt`); keep Rust, R, Lua (`2.19.0-1`), and Fortran at `2.19.0`, with Julia using the matching `2.19.0` source revision and a local engine.
+- The Lua panel configures a source checkout with `meson setup bbdir`. The engine needs `rgsafemath`, and `--wrap-mode=nofallback` kept Meson from fetching it.
 
 ### Added
 
