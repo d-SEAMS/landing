@@ -11,6 +11,10 @@ This repository tags aligned landing snapshots (`v2.18.4`, `v2.18.5`, `v2.18.7`,
 
 ## [2.20.1] - 2026-12-23
 
+### Added
+
+- The R panel names the R-universe binaries for Windows, macOS and webR.
+
 ### Changed
 
 - Aligned `index.html` JSON-LD `softwareVersion` and install panels, `install.json`, `llms.txt`, and `llms-full.txt` with `seams-core` and all language bindings (`PydSEAMSlib`, `dseams-rs`, `Dseams.jl`, `dseams-r`, `yodaStruct`, `dseams-fortran`) `v2.20.1`, and `linkcell` `v0.8.8`.
