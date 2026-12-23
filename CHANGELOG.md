@@ -9,6 +9,10 @@ This repository tags aligned landing snapshots (`v2.18.4`, `v2.18.5`, `v2.18.7`,
 
 ## [Unreleased]
 
+### Changed
+
+- `install.json` names `dseams-plumed` `v0.5.6`, which counts correctly in tilted boxes.
+
 ## [2.20.0] - 2026-12-22
 
 ### Changed
