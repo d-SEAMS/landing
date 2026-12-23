@@ -4,13 +4,13 @@
       "id": "python",
       "label": "Python",
       "page_command": "pip install pydseamslib",
-      "command": "pip install pydseamslib==2.20.1",
-      "version": "2.20.1",
+      "command": "pip install pydseamslib==2.20.2",
+      "version": "2.20.2",
       "book": "https://python.dseams.info/",
       "registry": {
         "kind": "pypi",
         "name": "pydseamslib",
-        "version": "2.20.1"
+        "version": "2.20.2"
       },
       "live": true
     },

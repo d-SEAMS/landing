@@ -17,7 +17,7 @@ This repository tags aligned landing snapshots (`v2.18.4`, `v2.18.5`, `v2.18.7`,
 
 ### Changed
 
-- Aligned `index.html` JSON-LD `softwareVersion` and install panels, `install.json`, `llms.txt`, and `llms-full.txt` with `seams-core` and all language bindings (`PydSEAMSlib`, `dseams-rs`, `Dseams.jl`, `dseams-r`, `yodaStruct`, `dseams-fortran`) `v2.20.1`, and `linkcell` `v0.8.8`.
+- Aligned `index.html` JSON-LD `softwareVersion` and install panels, `install.json`, `llms.txt`, and `llms-full.txt` with `seams-core` and the language bindings (`dseams-rs`, `Dseams.jl`, `dseams-r`, `yodaStruct`, `dseams-fortran`) `v2.20.1`, `PydSEAMSlib` `v2.20.2`, and `linkcell` `v0.8.8`.
 - `install.json` names `dseams-plumed` `v0.5.6`, which counts correctly in tilted boxes.
 
 ### Fixed
