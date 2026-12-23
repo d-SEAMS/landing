@@ -5,11 +5,11 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-This repository tags aligned landing snapshots (`v2.18.4`, `v2.18.5`, `v2.18.7`, `v2.18.8`, `v2.20.0`, `v2.20.1`) tracking `d-SEAMS` release waves.
+This repository tags aligned landing snapshots (`v2.18.4`, `v2.18.5`, `v2.18.7`, `v2.18.8`, `v2.20.0`, `v2.20.2`) tracking `d-SEAMS` release waves.
 
 ## [Unreleased]
 
-## [2.20.1] - 2026-12-23
+## [2.20.2] - 2026-12-23
 
 ### Added
 
@@ -17,7 +17,7 @@ This repository tags aligned landing snapshots (`v2.18.4`, `v2.18.5`, `v2.18.7`,
 
 ### Changed
 
-- Aligned `index.html` JSON-LD `softwareVersion` and install panels, `install.json`, `llms.txt`, and `llms-full.txt` with `seams-core` and the language bindings (`dseams-rs`, `Dseams.jl`, `dseams-r`, `yodaStruct`, `dseams-fortran`) `v2.20.1`, `PydSEAMSlib` `v2.20.2`, and `linkcell` `v0.8.8`.
+- Aligned `index.html` JSON-LD `softwareVersion` and install panels, `install.json`, `llms.txt`, and `llms-full.txt` with `seams-core` and `PydSEAMSlib` `v2.20.2`, the other language bindings (`dseams-rs`, `Dseams.jl`, `dseams-r`, `yodaStruct`, `dseams-fortran`) `v2.20.1`, and `linkcell` `v0.8.8`.
 - `install.json` names `dseams-plumed` `v0.5.6`, which counts correctly in tilted boxes.
 
 ### Fixed
