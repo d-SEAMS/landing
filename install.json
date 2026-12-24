@@ -4,13 +4,13 @@
       "id": "python",
       "label": "Python",
       "page_command": "pip install pydseamslib",
-      "command": "pip install pydseamslib==2.20.2",
-      "version": "2.20.2",
+      "command": "pip install pydseamslib==2.20.3",
+      "version": "2.20.3",
       "book": "https://python.dseams.info/",
       "registry": {
         "kind": "pypi",
         "name": "pydseamslib",
-        "version": "2.20.2"
+        "version": "2.20.3"
       },
       "live": true
     },
@@ -31,13 +31,13 @@
     {
       "id": "julia",
       "label": "Julia",
-      "version": "2.20.1",
+      "version": "2.20.3",
       "book": "https://julia.dseams.info/",
       "registry": {
         "kind": "julia_github",
         "name": "Dseams.jl",
-        "version": "2.20.1",
-        "ref": "15df7a70d591a3184847ae9c6d87413867f3fa33"
+        "version": "2.20.3",
+        "ref": "b4c8d20fbcacc32d87d28dfb764b386c19bb2134"
       },
       "live": false
     },
@@ -102,12 +102,12 @@
       "label": "CLI / C++",
       "page_command": "pixi run build",
       "command": "pixi run build",
-      "version": "2.20.2",
+      "version": "2.20.3",
       "book": "https://docs.dseams.info/",
       "registry": {
         "kind": "github_tag",
         "name": "seams-core",
-        "version": "v2.20.2"
+        "version": "v2.20.3"
       },
       "live": true
     },
