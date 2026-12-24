@@ -8,11 +8,13 @@ retry_wait_time = 10
 timeout = 30
 user_agent = "dseams-landing-lychee"
 
-# R-universe puts a browser check in front of its pages and answers every
-# program with 403. Its API is open and gives 404 for a package that is
-# not there, so the link to the package page is asked there.
+# R-universe and ORCID put a browser check in front of their pages and
+# answer every program with 403. Their APIs are open and give 404 for a
+# package or an author record that is not there, so these links are asked
+# there.
 remap = [
     '^https://d-seams[.]r-universe[.]dev/dseams$ https://d-seams.r-universe.dev/api/packages/dseams',
+    '^https://orcid[.]org/0000- https://pub.orcid.org/v3.0/0000-',
 ]
 
 exclude = [
