@@ -2,7 +2,7 @@
 
 > Deferred Structural Elucidation Analysis for Molecular Simulations: one C++20 engine with a stable C ABI (`libseams`) and native bindings in Python, Rust, Julia, R, Lua/Fennel, Fortran, and PLUMED for classifying cubic, hexagonal, interfacial, and clathrate ice phases, isolating hexagonal and double-diamond cages, enumerating Franzblau primitive rings, measuring hydrogen-bond lifetimes, and constructing periodic Voronoi tessellations.
 
-The CLI and the C, C++, Python, Rust, Julia, R, Lua/Fennel, and Fortran interfaces use `seams-core` v2.20.0. Compare the same frame, atom type, neighbour rule and arithmetic settings across bindings.
+The CLI and the C, C++, and Python interfaces use `seams-core` v2.20.2. The Rust, Julia, R, Lua/Fennel, and Fortran interfaces use v2.20.1, which computes the same results. Compare the same frame, atom type, neighbour rule and arithmetic settings across bindings.
 
 ## Core engine and CLI
 
@@ -13,10 +13,10 @@ The CLI and the C, C++, Python, Rust, Julia, R, Lua/Fennel, and Fortran interfac
 
 - [Python — PydSEAMSlib](https://python.dseams.info/): `pip install pydseamslib` ([llms.txt](https://python.dseams.info/llms.txt), [llms-full.txt](https://python.dseams.info/llms-full.txt), [repo](https://github.com/d-SEAMS/PydSEAMSlib)).
 - [Rust — dseams-rs](https://rust.dseams.info/): `cargo add dseams --features bundled` ([llms.txt](https://rust.dseams.info/llms.txt), [llms-full.txt](https://rust.dseams.info/llms-full.txt), [repo](https://github.com/d-SEAMS/dseams-rs)).
-- [Julia — Dseams.jl](https://julia.dseams.info/): [Work from the 2.20.0 source](https://github.com/d-SEAMS/Dseams.jl/tree/v2.20.0#the-engine): `julia --project=. dev/develop_jll.jl` in a Dseams.jl checkout fetches the engine of the same release on x86_64 Linux, and `SEAMS_LIB` with `SEAMS_LANG_LIB` selects a local engine ([llms.txt](https://julia.dseams.info/llms.txt), [llms-full.txt](https://julia.dseams.info/llms-full.txt), [repo](https://github.com/d-SEAMS/Dseams.jl)).
-- [R — dseams-r](https://r.dseams.info/): `remotes::install_github("d-SEAMS/dseams-r@v2.20.0")` ([llms.txt](https://r.dseams.info/llms.txt), [llms-full.txt](https://r.dseams.info/llms-full.txt), [repo](https://github.com/d-SEAMS/dseams-r)).
+- [Julia — Dseams.jl](https://julia.dseams.info/): [Work from the 2.20.1 source](https://github.com/d-SEAMS/Dseams.jl/tree/v2.20.1#the-engine): `julia --project=. dev/develop_jll.jl` in a Dseams.jl checkout fetches the engine of the same release on x86_64 Linux, and `SEAMS_LIB` with `SEAMS_LANG_LIB` selects a local engine ([llms.txt](https://julia.dseams.info/llms.txt), [llms-full.txt](https://julia.dseams.info/llms-full.txt), [repo](https://github.com/d-SEAMS/Dseams.jl)).
+- [R — dseams-r](https://r.dseams.info/): `remotes::install_github("d-SEAMS/dseams-r@v2.20.1")` ([llms.txt](https://r.dseams.info/llms.txt), [llms-full.txt](https://r.dseams.info/llms-full.txt), [repo](https://github.com/d-SEAMS/dseams-r)).
 - [Lua & Fennel — yodaStruct](https://lua.dseams.info/): `luarocks install dseams` ([llms.txt](https://lua.dseams.info/llms.txt), [llms-full.txt](https://lua.dseams.info/llms-full.txt), [repo](https://github.com/d-SEAMS/yodaStruct)).
-- [Fortran — dseams-fortran](https://fortran.dseams.info/): fpm dependency (`d-SEAMS/dseams-fortran` at `v2.20.0`) ([llms.txt](https://fortran.dseams.info/llms.txt), [llms-full.txt](https://fortran.dseams.info/llms-full.txt), [repo](https://github.com/d-SEAMS/dseams-fortran)).
+- [Fortran — dseams-fortran](https://fortran.dseams.info/): fpm dependency (`d-SEAMS/dseams-fortran` at `v2.20.1`) ([llms.txt](https://fortran.dseams.info/llms.txt), [llms-full.txt](https://fortran.dseams.info/llms-full.txt), [repo](https://github.com/d-SEAMS/dseams-fortran)).
 - [PLUMED plugin — dseams-plumed](https://plumed.dseams.info/): Collective variables for enhanced sampling (`plumID:26.018`, [repo](https://github.com/d-SEAMS/dseams-plumed)).
 
 ## Standalone libraries

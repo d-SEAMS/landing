@@ -8,6 +8,13 @@ retry_wait_time = 10
 timeout = 30
 user_agent = "dseams-landing-lychee"
 
+# R-universe puts a browser check in front of its pages and answers every
+# program with 403. Its API is open and gives 404 for a package that is
+# not there, so the link to the package page is asked there.
+remap = [
+    '^https://d-seams[.]r-universe[.]dev/dseams$ https://d-seams.r-universe.dev/api/packages/dseams',
+]
+
 exclude = [
     # ACS (and the doi.org hop to it) returns 403 to automated clients.
     # scripts/check-dois.py resolves each DOI through the doi.org handle
