@@ -18,7 +18,7 @@
 
 ## Installation and Documentation Portals
 
-| Surface | Install | Documentation | LLMs Index | Full Bundle |
+| Surface | Install | Documentation | `llms.txt` | `llms-full.txt` |
 |---|---|---|---|---|
 | Engine & CLI (`seams-core`) | `pixi run build` | https://docs.dseams.info/ | https://docs.dseams.info/llms.txt | https://docs.dseams.info/llms-full.txt |
 | Python (`pydseamslib`) | `pip install pydseamslib` | https://python.dseams.info/ | https://python.dseams.info/llms.txt | https://python.dseams.info/llms-full.txt |
