@@ -5,9 +5,15 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-This repository tags aligned landing snapshots (`v2.18.4`, `v2.18.5`, `v2.18.7`, `v2.18.8`, `v2.20.0`, `v2.20.2`, `v2.20.3`) tracking `d-SEAMS` release waves.
+This repository tags aligned landing snapshots (`v2.18.4`, `v2.18.5`, `v2.18.7`, `v2.18.8`, `v2.20.0`, `v2.20.2`, `v2.20.3`, `v2.20.4`) tracking `d-SEAMS` release waves.
 
 ## [Unreleased]
+
+## [2.20.4] - 2026-12-24
+
+### Changed
+
+- Aligned `index.html` JSON-LD `softwareVersion` and the engine panel, `install.json`, `llms.txt`, and `llms-full.txt` with `seams-core` `v2.20.4`. `PydSEAMSlib` and `Dseams.jl` stay at `v2.20.3`, and the other language bindings at `v2.20.1`. All of them compute the same results.
 
 ## [2.20.3] - 2026-12-24
 
