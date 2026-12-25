@@ -102,12 +102,12 @@
       "label": "CLI / C++",
       "page_command": "pixi run build",
       "command": "pixi run build",
-      "version": "2.20.3",
+      "version": "2.20.4",
       "book": "https://docs.dseams.info/",
       "registry": {
         "kind": "github_tag",
         "name": "seams-core",
-        "version": "v2.20.3"
+        "version": "v2.20.4"
       },
       "live": true
     },
