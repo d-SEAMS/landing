@@ -109,4 +109,72 @@
       }
     });
   }
+
+  // 5. Outbound-link analytics
+  window.antics = window.antics || { event: function () {} };
+  document.addEventListener("click", function (e) {
+    var a = e.target && e.target.closest ? e.target.closest("a") : null;
+    if (a && a.hostname && a.hostname !== location.hostname) {
+      window.antics.event("Outbound Link", { url: a.href });
+    }
+  });
+
+  // 6. WebMCP read-only tool registration
+  if (typeof navigator !== "undefined" && navigator.modelContext && typeof navigator.modelContext.registerTool === "function") {
+    var reg = function (tool) {
+      try {
+        navigator.modelContext.registerTool(tool);
+      } catch (_) {}
+    };
+    reg({
+      name: "get_dseams_overview",
+      description: "Return d-SEAMS project summary, canonical documentation URLs, and llms.txt endpoints.",
+      inputSchema: { type: "object", properties: {}, additionalProperties: false },
+      annotations: { readOnlyHint: true },
+      execute: async function () {
+        return {
+          name: "d-SEAMS",
+          url: "https://dseams.info/",
+          docs: "https://docs.dseams.info/",
+          wiki: "https://wiki.dseams.info/",
+          llms: "https://dseams.info/llms.txt",
+          llmsFull: "https://dseams.info/llms-full.txt",
+          repository: "https://github.com/d-SEAMS/seams-core"
+        };
+      }
+    });
+    reg({
+      name: "list_dseams_bindings",
+      description: "List official d-SEAMS language bindings and companion libraries with documentation URLs.",
+      inputSchema: { type: "object", properties: {}, additionalProperties: false },
+      annotations: { readOnlyHint: true },
+      execute: async function () {
+        return {
+          bindings: [
+            { language: "C++ / CLI", url: "https://docs.dseams.info/" },
+            { language: "Python", package: "pydseamslib", url: "https://python.dseams.info/" },
+            { language: "Rust", package: "dseams", url: "https://rust.dseams.info/" },
+            { language: "Julia", package: "Dseams.jl", url: "https://julia.dseams.info/" },
+            { language: "R", package: "dseams", url: "https://r.dseams.info/" },
+            { language: "Lua", package: "yodaStruct", url: "https://lua.dseams.info/" },
+            { language: "Fortran", package: "dseams-fortran", url: "https://fortran.dseams.info/" },
+            { language: "PLUMED", package: "dseams-plumed", url: "https://plumed.dseams.info/" }
+          ],
+          libraries: [
+            { name: "linkcell", url: "https://linkcell.dseams.info/" }
+          ]
+        };
+      }
+    });
+    reg({
+      name: "get_dseams_install_manifest",
+      description: "Fetch the d-SEAMS machine-readable install.json manifest.",
+      inputSchema: { type: "object", properties: {}, additionalProperties: false },
+      annotations: { readOnlyHint: true },
+      execute: async function () {
+        var r = await fetch("/install.json");
+        return await r.json();
+      }
+    });
+  }
 })();
