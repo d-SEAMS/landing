@@ -19,7 +19,7 @@ jobs:
           persist-credentials: false
 
       - name: Audit repository history
-        uses: HaoZeke/large-file-auditor@89121a5c3c35c73685264379b7ac099247bfaa93 # v0.2.0
+        uses: HaoZeke/large-file-auditor@6fb4aaa51ea4ff5682618b30542a48c57dee8428 # v0.3.0
         with:
           file-size-threshold: "1M"
           git-filter-repo-version: "2.47.0"
