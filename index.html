@@ -3,10 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
   <title>d-SEAMS - Ice, Clathrate &amp; Ring Topology for MD</title>
   <meta name="description" content="Classify cubic, hexagonal, interfacial, and clathrate ice phases, isolate HC/DDC cages, and compute primitive rings in molecular dynamics trajectories.">
   <link rel="canonical" href="https://dseams.info/">
-  <link rel="alternate" type="text/plain" title="LLMs Index" href="https://dseams.info/llms.txt">
+  <link rel="alternate" type="text/markdown" title="LLMs Index" href="https://dseams.info/llms.txt">
+  <link rel="describedby" type="text/markdown" href="https://dseams.info/llms.txt">
+  <link rel="https://agentskills.io/rel/index" type="application/json" href="/.well-known/agent-skills/index.json">
   <meta property="og:site_name" content="d-SEAMS">
   <meta property="og:title" content="d-SEAMS - Ice, Clathrate &amp; Ring Topology for MD">
   <meta property="og:description" content="One C++ engine with native bindings in Python, Rust, Julia, R, Lua, Fortran, and PLUMED. Classify local ice phases, hydrate cages, and primitive rings.">
@@ -27,10 +30,9 @@
   <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
   <link rel="manifest" href="site.webmanifest">
   <link rel="preload" as="image" imagesrcset="images/science/gallery-interface-raw-640.webp 640w, images/science/gallery-interface-raw-760.webp 760w, images/science/gallery-interface-raw.webp 1200w" imagesizes="(max-width: 960px) 92vw, 580px" fetchpriority="high">
-  <script>document.documentElement.classList.add("js");</script>
+  <script src="js/boot.js"></script>
   <link rel="stylesheet" href="css/site.css">
   <script defer src="https://antics-api.turtletech.us/antics.js" data-errors="true"></script>
-  <script>window.antics=window.antics||{event:function(){}};document.addEventListener('click',function(e){var a=e.target.closest('a');if(a&&a.hostname&&a.hostname!==location.hostname)antics.event('Outbound Link',{url:a.href});});</script>
   <script defer src="https://snapper.turtletech.us/sembr.js"></script>
   <script type="application/ld+json">
   {
@@ -744,11 +746,11 @@ phi-c 0.00283286 stack HHHHHHHH....C.</code></pre>
   </main>
 
   <footer class="foot">
-    <div class="shell" style="display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:1rem;margin-bottom:1.25rem;">
-      <a href="https://antics.turtletech.us/share/fa6f4f2e-c673-4eb2-9f53-989dc1b38352" style="display:inline-flex;align-items:center;min-height:44px"><img src="images/badges/antics-badge.svg" width="172" height="36" alt="Stats by Antics"></a>
-      <a href="https://docs.dseams.info/stats.html" style="display:inline-flex;align-items:center;min-height:44px"><img src="images/badges/meerkat-badge.svg" width="188" height="36" alt="Tracked with Meerkat"></a>
-      <a href="https://snapper.turtletech.us/community/" style="display:inline-flex;align-items:center;min-height:44px"><img src="images/badges/snapper-badge.svg" width="172" height="36" alt="Read with Snapper"></a>
-      <a href="#cite" style="display:inline-flex;align-items:center;min-height:44px"><img src="images/badges/ookcite-badge.svg" width="172" height="36" alt="Cite with OokCite"></a>
+    <div class="shell foot-badges">
+      <a class="foot-badge-link" href="https://antics.turtletech.us/share/fa6f4f2e-c673-4eb2-9f53-989dc1b38352"><img src="images/badges/antics-badge.svg" width="172" height="36" alt="Stats by Antics"></a>
+      <a class="foot-badge-link" href="https://docs.dseams.info/stats.html"><img src="images/badges/meerkat-badge.svg" width="188" height="36" alt="Tracked with Meerkat"></a>
+      <a class="foot-badge-link" href="https://snapper.turtletech.us/community/"><img src="images/badges/snapper-badge.svg" width="172" height="36" alt="Read with Snapper"></a>
+      <a class="foot-badge-link" href="#cite"><img src="images/badges/ookcite-badge.svg" width="172" height="36" alt="Cite with OokCite"></a>
       <button type="button" class="sembr-toggle" aria-pressed="false" title="Toggle Snapper semantic line breaks (one sentence per line)">semantic line breaks: <span class="sembr-state">off</span></button>
     </div>
     <div class="shell foot-inner">
