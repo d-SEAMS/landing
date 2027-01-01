@@ -1,0 +1,12 @@
+{
+  "$schema": "https://schemas.agentskills.io/discovery/0.2.0/schema.json",
+  "skills": [
+    {
+      "name": "dseams",
+      "type": "skill-md",
+      "description": "Navigate d-SEAMS molecular dynamics structure analysis engine, language bindings, install commands, and documentation portals.",
+      "url": "/.well-known/agent-skills/dseams/SKILL.md",
+      "digest": "sha256:751d78048c4eacf2d2029cf7828701cb6a13d28c0be474af44c1eb0a57a5a96b"
+    }
+  ]
+}
